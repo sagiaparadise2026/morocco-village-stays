@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute, Link, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, Quote, Search, Star } from "lucide-react";
 import { HouseCard } from "@/components/HouseCard";
+import { RouteError } from "@/components/RouteError";
 import { listHouses } from "@/lib/houses.functions";
 import { ACTIVITIES, REGIONS } from "@/lib/morocco";
 import { PLANS } from "@/lib/pricing";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/")({
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(popularHouses),
   component: Index,
-  errorComponent: ({ error }: ErrorComponentProps) => <p className="container-page py-20 text-center text-muted-foreground">{error.message}</p>,
+  errorComponent: RouteError,
   notFoundComponent: () => <p className="container-page py-20 text-center text-muted-foreground">Page introuvable</p>,
 });
 

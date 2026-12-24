@@ -1,8 +1,11 @@
 # Roadmap Bladi Tour
 
-- [ ] Accueil, régions, recherche, fiche maison (sécurité, SOS, itinéraire)
-- [ ] Comptes, espace propriétaire, espace admin
-- [ ] Bladi IA (3 maisons + traduction)
-- [ ] Carte interactive
-- [ ] Paiements Stripe / PayPal (entreprise au Maroc — à vérifier)
-- [ ] Confirmations Email + WhatsApp
+- [x] Accueil, 12 régions, recherche avec filtres, fiche maison (sécurité, SOS, itinéraire)
+- [x] Comptes (email + Google), espace propriétaire, espace admin, discussion traduite
+- [x] Bladi IA (3 maisons + traduction) — construit ; attend des crédits IA sur l'espace de travail (réponse 402 au test)
+- [ ] Carte interactive Google Maps — attend la connexion Google Maps par l'utilisateur
+- [ ] Paiement Stripe — indisponible via Lovable pour une entreprise au Maroc ; attend la décision de l'utilisateur
+- [ ] Paiement PayPal — attend la connexion du compte PayPal et le choix de la devise
+- [ ] Confirmations automatiques Email + WhatsApp — attend un domaine d'envoi d'emails et un fournisseur WhatsApp
+- [ ] Premier compte admin — attend l'email du compte à promouvoir
+- [ ] Listes complètes des communes et douars (saisie libre pour l'instant) — attend un fichier officiel

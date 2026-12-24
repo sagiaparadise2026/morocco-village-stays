@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { BedDouble, Cross, Hospital, MapPin, MessageCircle, Navigation, Pill, Shield, Siren, Star, Users } from "lucide-react";
 import { toast } from "sonner";
+import { RouteError } from "@/components/RouteError";
 import { MoroccoMap } from "@/components/MoroccoMap";
 import { SosNumbers } from "@/components/SosButton";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/maisons/$id")({
     };
   },
   component: HousePage,
-  errorComponent: ({ error }: ErrorComponentProps) => <p className="container-page py-20 text-center text-muted-foreground">{error.message}</p>,
+  errorComponent: RouteError,
   notFoundComponent: () => (
     <div className="container-page py-20 text-center">
       <p className="text-lg font-semibold text-foreground">Cette maison est introuvable.</p>

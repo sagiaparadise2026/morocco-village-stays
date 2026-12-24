@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { List, Map as MapIcon, SlidersHorizontal, X } from "lucide-react";
 import { HouseCard } from "@/components/HouseCard";
+import { RouteError } from "@/components/RouteError";
 import { MoroccoMap, type MapPoint } from "@/components/MoroccoMap";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -65,7 +66,7 @@ export const Route = createFileRoute("/recherche")({
     ],
   }),
   component: SearchPage,
-  errorComponent: ({ error }: ErrorComponentProps) => <p className="container-page py-20 text-center text-muted-foreground">{error.message}</p>,
+  errorComponent: RouteError,
   notFoundComponent: () => <p className="container-page py-20 text-center text-muted-foreground">Page introuvable</p>,
 });
 

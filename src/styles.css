@@ -36,8 +36,8 @@
   --color-sun: var(--sun);
   --color-sun-foreground: var(--sun-foreground);
   --color-primary-glow: var(--primary-glow);
-  --shadow-card: var(--shadow-card);
-  --shadow-float: var(--shadow-float);
+  --shadow-card: var(--elev-card);
+  --shadow-float: var(--elev-float);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -80,7 +80,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-':root {
+:root {
   --radius: 0.9rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.22 0.03 160);
@@ -104,8 +104,8 @@
   --border: oklch(0.92 0.012 150);
   --input: oklch(0.9 0.012 150);
   --ring: oklch(0.46 0.12 155);
-  --shadow-card: 0 6px 24px -10px color-mix(in oklab, var(--foreground) 22%, transparent);
-  --shadow-float: 0 18px 50px -18px color-mix(in oklab, var(--foreground) 40%, transparent);
+  --elev-card: 0 6px 24px -10px color-mix(in oklab, var(--foreground) 22%, transparent);
+  --elev-float: 0 18px 50px -18px color-mix(in oklab, var(--foreground) 40%, transparent);
   --gradient-hero: linear-gradient(180deg, color-mix(in oklab, var(--foreground) 15%, transparent) 0%, color-mix(in oklab, var(--foreground) 70%, transparent) 100%);
   --chart-1: oklch(0.46 0.12 155);
   --chart-2: oklch(0.74 0.17 58);
