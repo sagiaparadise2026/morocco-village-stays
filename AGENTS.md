@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Public house data is read through server functions in `src/lib/houses.functions.ts` with the publishable server client; signed-in data (bookings, messages, owner/admin screens) is read in the browser with RLS. Why: SSR for public pages, RLS as the single access rule for private data.
+- Booking totals, the platform commission, house status and subscription prices are set by database triggers, never trusted from the client; `src/lib/pricing.ts` mirrors the formula for display only. Why: money and moderation rules must not be forgeable.
+- House photos live in the private `house-photos` bucket and are stored on the house as long-lived signed URLs. Why: public buckets are blocked in this workspace.
+- All AI calls go through `src/lib/bladi-ia.server.ts` (streamResponse, JSON schema output). Why: one place for model, prompts and error handling.
